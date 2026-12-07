@@ -1,3 +1,41 @@
+<!-- ===== Adobe Target (at.js 2.x) - paste at the VERY TOP of head.html, above the existing lines ===== -->
+<!-- Client code: demosystem4 | Property: SecurFinancial - Web | Demo use only -->
+<link rel="preconnect" href="https://demosystem4.tt.omtrdc.net">
+<link rel="dns-prefetch" href="https://demosystem4.tt.omtrdc.net">
+<script>
+  // Property token so delivery and the Visual Experience Composer use the "SecurFinancial - Web" property/workspace
+  window.targetPageParams = function () {
+    return {
+      at_property: '1f8b81ac-e61f-b62f-9985-c5ecda2af8e1',
+      pageName: document.title || window.location.pathname,
+    };
+  };
+</script>
+<script>
+  // Adobe Target pre-hiding snippet (prevents flicker while at.js loads asynchronously; auto-removed after 3s)
+  ;(function (win, doc, style, timeout) {
+    var STYLE_ID = 'at-body-style';
+    function getParent() { return doc.getElementsByTagName('head')[0]; }
+    function addStyle(parent, id, def) {
+      if (!parent) { return; }
+      var s = doc.createElement('style');
+      s.id = id;
+      s.innerHTML = def;
+      parent.appendChild(s);
+    }
+    function removeStyle(parent, id) {
+      if (!parent) { return; }
+      var s = doc.getElementById(id);
+      if (!s) { return; }
+      parent.removeChild(s);
+    }
+    addStyle(getParent(), STYLE_ID, style);
+    setTimeout(function () { removeStyle(getParent(), STYLE_ID); }, timeout);
+  }(window, document, 'body {opacity: 0 !important}', 3000));
+</script>
+<script src="/scripts/at.js" async></script>
+<!-- ===== /Adobe Target ===== -->
+
 <meta
   http-equiv="Content-Security-Policy"
   content="script-src 'nonce-aem' 'strict-dynamic' 'unsafe-inline' http: https:; base-uri 'self'; object-src 'none'; frame-src 'self' https:; require-trusted-types-for 'script';"
