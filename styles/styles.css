@@ -436,5 +436,194 @@ main > .section > div:not(.default-content-wrapper) + div {
 main > .section > .default-content-wrapper + div {
   margin-top: 24px;
 }
+
+/* =====================================================================
+   SecurFinancial home page refresh - paste at the BOTTOM of styles/styles.css
+   Boilerplate blocks only (columns, cards) with variants:
+   columns: hero-split | quick-links | banner | pillars | cta-band | footer-links
+   cards:   promo | guidance
+   Colours from SecurFinancial brand guidelines (demo).
+   ===================================================================== */
+
+:root {
+  --sf-blue: #1746EA;
+  --sf-blue-700: #1235B8;
+  --sf-midnight: #0A1B5C;
+  --sf-mist: #F2F5FE;
+  --sf-turquoise-tint: #E3F4F6;
+  --sf-line: #D9DCE3;
+  --sf-slate: #4B5262;
+  --sf-black: #000000;
+  --sf-white: #FFFFFF;
+  --sf-radius: 16px;
+  --link-color: var(--sf-blue);
+  --link-hover-color: var(--sf-blue-700);
+  --text-color: var(--sf-black);
+}
+
+/* ---------- global type + spacing ---------- */
+main h1, main h2, main h3 { font-weight: 800; letter-spacing: -0.01em; }
+main h2 { font-size: 28px; line-height: 34px; margin: 0 0 16px; }
+main h3 { font-size: 22px; line-height: 28px; margin: 0 0 6px; }
+main > .section { margin: 24px 0; }
+main > .section:first-of-type { margin-top: 0; }
+
+/* arrow after text links */
+main .quick-links a:any-link::after,
+main .cards.promo .cards-card-body a:any-link::after,
+main .cards.guidance a:any-link::after { content: ' \2192'; }
+
+/* turn auto-generated buttons back into text links where the design uses links */
+main .quick-links a.button:any-link,
+main .cards.promo a.button:any-link,
+main .cards.guidance a.button:any-link {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  color: var(--sf-blue);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: normal;
+}
+main .quick-links a.button:hover,
+main .cards.promo a.button:hover,
+main .cards.guidance a.button:hover { text-decoration: underline; background: none; }
+main .quick-links .button-container,
+main .cards.promo .button-container,
+main .cards.guidance .button-container { margin: 0; }
+
+/* primary + secondary pills */
+main a.button:any-link {
+  background-color: var(--sf-blue);
+  color: var(--sf-white);
+  border: 2px solid var(--sf-blue);
+  border-radius: 999px;
+  font-weight: 700;
+  padding: 8px 24px;
+}
+main a.button:hover, main a.button:focus { background-color: var(--sf-blue-700); border-color: var(--sf-blue-700); }
+
+/* ---------- 1. hero-split ---------- */
+main .columns.hero-split > div {
+  background: var(--sf-blue);
+  border-radius: var(--sf-radius);
+  overflow: hidden;
+  gap: 0;
+  align-items: stretch;
+}
+main .columns.hero-split > div > div:not(.columns-img-col) { padding: 40px 32px; color: var(--sf-white); }
+main .columns.hero-split h1 { color: var(--sf-white); font-size: 56px; line-height: 1; font-weight: 900; margin: 0 0 16px; }
+main .columns.hero-split p { font-size: 20px; line-height: 28px; }
+main .columns.hero-split .columns-img-col picture,
+main .columns.hero-split .columns-img-col img { display: block; width: 100%; height: 100%; object-fit: cover; }
+main .columns.hero-split a.button:any-link { background: var(--sf-white); color: var(--sf-blue); border-color: var(--sf-white); }
+main .columns.hero-split a.button:hover { background: var(--sf-mist); border-color: var(--sf-mist); }
+
+/* ---------- 2. quick-links ---------- */
+main .columns.quick-links > div { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 0; }
+main .columns.quick-links > div > div { text-align: center; padding: 8px 4px; }
+main .columns.quick-links p { margin: 0; }
+main .columns.quick-links .icon { width: 44px; height: 44px; margin: 0 auto 8px; display: block; }
+main .columns.quick-links .icon img { width: 100%; height: 100%; }
+
+/* ---------- 3. cards.promo ---------- */
+main .cards.promo > ul { grid-template-columns: 1fr; gap: 16px; }
+main .cards.promo > ul > li { border: 0; border-radius: var(--sf-radius); overflow: hidden; background: var(--sf-mist); }
+main .cards.promo > ul > li:nth-child(2) { background: var(--sf-turquoise-tint); }
+main .cards.promo .cards-card-image img { aspect-ratio: 10 / 3; object-fit: cover; }
+main .cards.promo .cards-card-body { margin: 20px 28px 24px; }
+main .cards.promo .cards-card-body h2 { font-size: 28px; line-height: 32px; margin: 0 0 8px; }
+main .cards.promo .cards-card-body p { margin: 0 0 12px; }
+
+/* ---------- 4. banner (term deposits) ---------- */
+main .columns.banner > div {
+  background: var(--sf-mist);
+  border-radius: var(--sf-radius);
+  overflow: hidden;
+  gap: 0;
+  align-items: stretch;
+}
+main .columns.banner .columns-img-col img { display: block; height: 100%; min-height: 160px; object-fit: cover; }
+main .columns.banner > div > div:not(.columns-img-col) { padding: 24px 32px; align-self: center; }
+main .columns.banner h2 { font-size: 30px; line-height: 36px; margin: 0 0 8px; }
+main .columns.banner p { margin: 0 0 16px; font-size: 18px; }
+
+/* ---------- 5. cards.guidance ---------- */
+main .cards.guidance > ul { grid-template-columns: 1fr; gap: 16px; }
+main .cards.guidance > ul > li { border: 0; border-radius: 12px; overflow: hidden; background: var(--sf-mist); }
+main .cards.guidance .cards-card-image img { aspect-ratio: 2 / 1; object-fit: cover; }
+main .cards.guidance .cards-card-body { margin: 12px 20px 16px; }
+main .cards.guidance .cards-card-body p { margin: 0; }
+
+/* ---------- 6. pillars ---------- */
+main .columns.pillars > div { gap: 0; align-items: stretch; }
+main .columns.pillars > div > div { padding: 12px 0; }
+main .columns.pillars p { margin: 0; color: var(--sf-black); }
+
+/* ---------- 7. cta-band ---------- */
+main .columns.cta-band > div {
+  background: var(--sf-midnight);
+  border-radius: 12px;
+  padding: 20px 32px;
+  gap: 16px;
+  color: var(--sf-white);
+}
+main .columns.cta-band h2 { color: var(--sf-white); margin: 0; font-size: 30px; line-height: 36px; }
+main .columns.cta-band p { margin: 0; }
+main .columns.cta-band a.button.secondary:any-link,
+main .columns.cta-band a.button:any-link {
+  background: transparent;
+  color: var(--sf-white);
+  border: 2px solid var(--sf-white);
+}
+main .columns.cta-band a.button:hover { background: var(--sf-white); color: var(--sf-midnight); }
+
+/* ---------- header / nav ---------- */
+header .nav-wrapper { background: var(--sf-white); border-bottom: 0; }
+header nav .nav-brand a:any-link { color: var(--sf-black); font-size: 24px; font-weight: 900; text-decoration: none; }
+header nav .nav-sections a:any-link,
+header nav .nav-sections .nav-drop { color: var(--sf-black); font-weight: 600; }
+header nav .nav-tools p { margin: 0; }
+header nav .nav-tools { display: flex; align-items: center; gap: 16px; }
+header nav .nav-tools p:first-child a:any-link { color: var(--sf-black); font-weight: 600; padding-right: 16px; border-right: 1px solid var(--sf-line); }
+header nav .nav-tools a.button:any-link,
+header nav .nav-tools strong a:any-link {
+  background: var(--sf-blue); color: var(--sf-white); border-radius: 999px; padding: 6px 22px; font-weight: 700; margin: 0;
+}
+
+/* ---------- footer ---------- */
+footer { background: var(--sf-white); color: var(--sf-black); }
+footer .columns.footer-links > div { align-items: flex-start; }
+footer .columns.footer-links > div > div:first-child a:any-link { color: var(--sf-black); font-size: 24px; font-weight: 900; text-decoration: none; }
+footer .columns.footer-links h4 { font-size: 14px; margin: 0 0 6px; color: var(--sf-midnight); }
+footer .columns.footer-links ul { list-style: none; margin: 0; padding: 0; }
+footer .columns.footer-links li { font-size: 13px; line-height: 20px; }
+footer .columns.footer-links a:any-link { color: var(--sf-slate); text-decoration: none; }
+footer .section:last-child p { border-top: 1px solid var(--sf-line); padding-top: 12px; font-size: 12px; color: var(--sf-slate); }
+
+/* ---------- desktop ---------- */
+@media (width >= 900px) {
+  main .columns.hero-split > div > div:not(.columns-img-col) { padding: 48px 48px; }
+  main .columns.hero-split h1 { font-size: 60px; }
+
+  main .columns.quick-links > div { display: flex; flex-direction: row; gap: 0; }
+  main .columns.quick-links > div > div { flex: 1; border-left: 1px solid var(--sf-line); }
+  main .columns.quick-links > div > div:first-child { border-left: 0; }
+
+  main .cards.promo > ul { grid-template-columns: repeat(2, 1fr); }
+  main .cards.guidance > ul { grid-template-columns: repeat(3, 1fr); }
+
+  main .columns.banner > div > div.columns-img-col { flex: 0 0 48%; }
+  main .columns.banner > div > div:not(.columns-img-col) { padding: 24px 52px; }
+
+  main .columns.pillars > div > div { padding: 0 24px; border-left: 1px solid var(--sf-line); }
+  main .columns.pillars > div > div:first-child { padding-left: 0; border-left: 0; }
+
+  main .columns.cta-band > div { justify-content: space-between; }
+  main .columns.cta-band > div > div:last-child { flex: 0 0 auto; text-align: right; }
+}
+
 footer .section.footer-bar p { margin: 0; }
 footer .section.footer-bar p:first-child { font-weight: 800; }
