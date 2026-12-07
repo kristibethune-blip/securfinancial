@@ -715,3 +715,10 @@ main .columns.cta-band > div {
   border-radius: 0;
   background: transparent;
 }
+/* ---------- Sign in button: white text ---------- */
+header nav .nav-tools p:first-child strong a:any-link,
+header nav .nav-tools p:first-child a.button:any-link,
+header nav .nav-tools strong a:any-link,
+header nav .nav-tools a.button:any-link {
+  color: var(--sf-white);
+}
