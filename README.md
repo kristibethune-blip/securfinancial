@@ -1,34 +1,5 @@
-# Your Project's Title...
-Your project's description...
+# SecurFinancial demo homepage
 
-## Environments
-- Preview: https://main--SecurFinancial--kristibethune-blip.aem.page/
-- Live: https://main--SecurFinancial--kristibethune-blip.aem.live/
+Homepage implementation is on `feature/securfinancial-homepage-implementation`. Local drafts are in `drafts/`; start the EDS local preview with `npx -y @adobe/aem-cli up --html-folder drafts` (use a CLI version that supports `--html-folder`). The drafts mirror DA content for page, `/nav`, and `/footer`; replace placeholders before release.
 
-## Documentation
-
-Before using the aem-boilerplate, we recommend you to go through the documentation on https://www.aem.live/docs/ and more specifically:
-1. [Developer Tutorial](https://www.aem.live/developer/tutorial)
-2. [The Anatomy of a Project](https://www.aem.live/developer/anatomy-of-a-project)
-3. [Web Performance](https://www.aem.live/developer/keeping-it-100)
-4. [Markup, Sections, Blocks, and Auto Blocking](https://www.aem.live/developer/markup-sections-blocks)
-
-## Installation
-
-```sh
-npm i
-```
-
-## Linting
-
-```sh
-npm run lint
-```
-
-## Local development
-
-1. Create a new repository based on the `aem-boilerplate` template
-1. Add the [AEM Code Sync GitHub App](https://github.com/apps/aem-code-sync) to the repository
-1. Install the [AEM CLI](https://github.com/adobe/helix-cli): `npm install -g @adobe/aem-cli`
-1. Start AEM Proxy: `aem up` (opens your browser at `http://localhost:3000`)
-1. Open the `SecurFinancial` directory in your favorite IDE and start coding :)
+Pull request checklist: link the preview at `{branch}--SecurFinancial--kristibethune-blip.aem.page/` and mention any screenshot differences. Required brand deviations: Savings uses the guideline-approved sprout instead of piggy bank; Human help uses the supplied speech bubble instead of a person; insurance uses the approved pale turquoise tint; typography uses only 500 and 700. Desktop hero h1 uses 72px as specified, pending Brand confirmation of that display size.

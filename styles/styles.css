@@ -1,103 +1,103 @@
-/* SecurFinancial demo theme - generated from the SecurFinancial Brand Guidelines (Edition 01, Canada, 2026, demo only) on 2026-11-18, revised 2026-11-19 (v3). Demo use only. */
-/* Banking layout: Blue leads, Turquoise is the accent. White text only on Blue, Midnight or Black. */
+/* SecurFinancial demo homepage theme. Replace KIT_ID and the placeholder logo before launch. */
 :root {
-  --background-color: #FFFFFF;   /* White - default field */
-  --light-color: #F2F5FE;        /* Mist - section style "highlight" */
-  --dark-color: #4B5262;         /* Slate - secondary text */
-  --text-color: #000000;         /* Black - headlines and body */
-  --link-color: #1746EA;         /* Blue - links and primary buttons */
-  --link-hover-color: #1235B8;   /* Blue 700 - pressed / hover */
-  --body-font-family: roboto, roboto-fallback, arial, sans-serif;    /* stand-in for Museo Sans */
-  --heading-font-family: roboto, roboto-fallback, arial, sans-serif; /* stand-in for Museo Sans */
-  --brand-primary: #1746EA;      /* Blue */
-  --brand-secondary: #0A1B5C;    /* Midnight */
-  --brand-accent: #0096A6;       /* Turquoise - accents only, never under white text */
-  --brand-accent-text: #00707E;  /* Deep Turquoise - turquoise text on white */
-  --brand-line: #D9DCE3;         /* Line - borders only */
+  --color-blue: #1746ea;
+  --color-blue-700: #1235b8;
+  --color-turquoise: #0096a6;
+  --color-deep-turquoise: #00707e;
+  --color-turquoise-tint: #e3f4f6;
+  --color-black: #000;
+  --color-midnight: #0a1b5c;
+  --color-mist: #f2f5fe;
+  --color-slate: #4b5262;
+  --color-grey: #6b7280;
+  --color-line: #d9dce3;
+  --color-fog: #f4f5f8;
+  --color-white: #fff;
+  --background-color: var(--color-white);
+  --text-color: var(--color-black);
+  --link-color: var(--color-blue);
+  --link-hover-color: var(--color-blue-700);
+  --light-color: var(--color-mist);
+  --dark-color: var(--color-slate);
+  --brand-primary: var(--color-blue);
+  --brand-secondary: var(--color-midnight);
+  --brand-accent: var(--color-turquoise);
+  --brand-accent-text: var(--color-deep-turquoise);
+  --brand-line: var(--color-line);
+  --body-font-family: museo-sans, 'Helvetica Neue', Arial, sans-serif;
+  --heading-font-family: var(--body-font-family);
+  --radius-panel: 16px;
+  --radius-pill: 999px;
 }
 
-body { background-color: var(--background-color); color: var(--text-color); font-family: var(--body-font-family); }
+body {
+  background: var(--background-color);
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-weight: 500;
+}
 
-/* type scale (H1 40/44, H2 28/34, H3 20/28, body 16/24) */
-main h1 { font-family: var(--heading-font-family); font-weight: 700; font-size: 40px; line-height: 44px; }
-main h2 { font-family: var(--heading-font-family); font-weight: 700; font-size: 28px; line-height: 34px; }
-main h3 { font-family: var(--heading-font-family); font-weight: 700; font-size: 20px; line-height: 28px; }
-main p, main li { font-size: 16px; line-height: 24px; }
+main h1,
+main h2,
+main h3,
+footer h4 {
+  color: var(--color-black);
+  font-family: var(--heading-font-family);
+  font-weight: 700;
+}
 
-/* page width: keep every section's content in a centred 1200px column (the hero stays full-bleed) */
-main .section > div { max-width: 1200px; margin-left: auto; margin-right: auto; padding-left: 32px; padding-right: 32px; box-sizing: border-box; }
-main .section.hero-container > div { max-width: none; padding-left: 0; padding-right: 0; }
-main .section { padding-top: 48px; padding-bottom: 48px; }
-main .section.hero-container { padding-top: 0; padding-bottom: 0; }
-
-/* header / nav */
-header .nav-wrapper { background-color: #FFFFFF; border-bottom: 1px solid var(--brand-line); }
-header nav, header nav a:any-link { color: #000000; }
-header nav .nav-brand img { max-height: 40px; width: auto; }
-
-/* buttons: styles both decorated buttons and the bold / italic links they are made from */
+main h1 { font-size: 44px; line-height: 1.05; }
+main h2 { font-size: 32px; line-height: 1.1; }
+main h3 { font-size: 22px; line-height: 1.2; }
+main p, main li { font-size: 16px; line-height: 1.5; }
+main .section > div {
+  box-sizing: border-box;
+  margin-inline: auto;
+  max-width: 1200px;
+  padding-inline: 24px;
+}
+main .section { padding-block: 48px; }
+main .section.hero-container { padding: 0; }
+main .section.hero-container > div { max-width: none; padding: 0; }
+main a:any-link { color: var(--link-color); }
+main a:hover, main a:focus-visible { color: var(--link-hover-color); }
 main a.button:any-link,
 main p > strong:only-child > a:only-child,
 main p > em:only-child > a:only-child {
-  display: inline-block; box-sizing: border-box; margin: 8px 0; padding: 12px 28px;
-  border: 2px solid var(--brand-primary); border-radius: 2.4em;
-  font-family: var(--body-font-family); font-size: 16px; font-weight: 700; font-style: normal; line-height: 20px;
-  text-decoration: none; text-align: center;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-block: 8px;
+  min-height: 44px;
+  padding: 12px 24px;
+  border: 2px solid var(--color-blue);
+  border-radius: var(--radius-pill);
+  font: 700 16px/1.25 var(--body-font-family);
+  text-align: center;
+  text-decoration: none;
 }
-main a.button:any-link, main p > strong:only-child > a:only-child, main button {
-  background-color: var(--brand-primary); color: #FFFFFF;
+main a.button.primary:any-link,
+main p > strong:only-child > a:only-child {
+  background: var(--color-blue);
+  color: var(--color-white);
 }
-main a.button:hover, main a.button:focus, main button:hover,
-main p > strong:only-child > a:only-child:hover, main p > strong:only-child > a:only-child:focus {
-  background-color: var(--link-hover-color); border-color: var(--link-hover-color); color: #FFFFFF; text-decoration: none;
+main a.button:hover, main a.button:focus-visible,
+main p > strong:only-child > a:only-child:hover,
+main p > strong:only-child > a:only-child:focus-visible {
+  background: var(--color-blue-700);
+  border-color: var(--color-blue-700);
+  color: var(--color-white);
 }
-main a.button.secondary, main p > em:only-child > a:only-child {
-  background-color: transparent; color: var(--brand-primary); border-color: var(--brand-primary);
+:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 2px; }
+
+@media (min-width: 600px) {
+  main .section > div { padding-inline: 32px; }
 }
-main a.button.secondary:hover, main p > em:only-child > a:only-child:hover { background-color: var(--light-color); text-decoration: none; }
-
-/* hero: white text on a Midnight overlay, content left-aligned in a 1200px column */
-main .hero { min-height: 420px; display: flex; align-items: center; }
-main .hero > div { width: 100%; max-width: 1200px; margin: 0 auto; }
-main .hero h1 { color: #FFFFFF; font-size: 56px; line-height: 60px; max-width: 14ch; margin-left: 0; margin-right: 0; }
-main .hero p { color: #FFFFFF; max-width: 48ch; font-size: 18px; line-height: 28px; }
-main .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 27 92 / 85%) 0%, rgb(10 27 92 / 55%) 55%, rgb(10 27 92 / 25%) 100%); z-index: -1; }
-main .hero p:has(> strong:only-child > a:only-child), main .hero p:has(> em:only-child > a:only-child) { display: inline-block; margin-right: 12px; }
-main .hero a.button.secondary, main .hero p > em:only-child > a:only-child { color: #FFFFFF; border-color: #FFFFFF; }
-main .hero a.button.secondary:hover, main .hero p > em:only-child > a:only-child:hover { background-color: rgb(255 255 255 / 15%); }
-
-@media (width < 900px) {
-  main .hero h1 { font-size: 40px; line-height: 44px; }
-  main .section > div { padding-left: 24px; padding-right: 24px; }
+@media (min-width: 900px) {
+  main h1 { font-size: 72px; letter-spacing: -0.02em; }
+  main h2 { font-size: 40px; letter-spacing: -0.01em; }
+  main h3 { font-size: 28px; }
+  main p.lead { font-size: 18px; line-height: 1.55; }
+  main .section > div { padding-inline: 32px; }
 }
-
-/* cards: fill the row, turquoise accent on top */
-main .cards > ul { grid-template-columns: repeat(auto-fit, minmax(257px, 1fr)); gap: 24px; }
-main .cards > ul > li { border: 1px solid var(--brand-line); border-top: 4px solid var(--brand-accent); background: #FFFFFF; }
-main .cards .cards-card-body { margin: 24px; }
-main .cards .cards-card-body h3 { color: var(--brand-primary); margin-top: 0; }
-main .cards .cards-card-body p:last-child a:any-link { font-weight: 700; }
-
-/* columns: keep side images from towering over the text */
-main .columns img { max-height: 420px; object-fit: cover; }
-main .columns > div { gap: 32px; align-items: center; }
-
-/* "How it works" steps on Mist: white panels with a blue step title */
-main .section.highlight .columns > div { align-items: stretch; }
-main .section.highlight .columns > div > div { background: #FFFFFF; border: 1px solid var(--brand-line); padding: 24px; }
-main .section.highlight .columns h3 { color: var(--brand-primary); margin-top: 0; }
-
-/* turquoise accent rule under section headings */
-main .section > .default-content-wrapper > h2::after {
-  content: ''; display: block; width: 48px; height: 4px; margin-top: 12px; background-color: var(--brand-accent);
-}
-
-/* sections */
-main .section.highlight { background-color: var(--light-color); }
-main .section.dark { background-color: var(--brand-secondary); color: #FFFFFF; }
-main .section.dark h2, main .section.dark h3, main .section.dark a:any-link { color: #FFFFFF; }
-
-/* footer: Midnight with white text */
-footer { background-color: #0A1B5C; color: #FFFFFF; }
-footer a:any-link { color: #FFFFFF; }
-footer p { font-size: 16px; line-height: 24px; }
