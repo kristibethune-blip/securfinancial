@@ -627,3 +627,91 @@ footer .section:last-child p { border-top: 1px solid var(--sf-line); padding-top
 
 footer .section.footer-bar p { margin: 0; }
 footer .section.footer-bar p:first-child { font-weight: 800; }
+
+/* =====================================================================
+   LAYOUT: centred content + full-width backgrounds
+   Paste at the very BOTTOM of styles/styles.css
+   ===================================================================== */
+
+:root {
+  --content-max-width: 1264px;   /* same width as the header nav */
+  --content-gutter: 24px;        /* side padding on mobile */
+
+  /* Band colours - change these to recolour the full-width bands */
+  --hero-bg: var(--sf-blue);
+  --banner-bg: var(--sf-mist);
+  --cta-bg: var(--sf-midnight);
+
+  /* Padding that lines text up with the content edge inside a full-width element */
+  --content-edge: max(var(--content-gutter), calc((100% - var(--content-max-width)) / 2 + var(--content-gutter)));
+}
+
+@media (width >= 900px) {
+  :root { --content-gutter: 32px; } /* side padding on desktop */
+}
+
+/* ---------- 1. Every section's content sits in a centred container ---------- */
+main > .section > div {
+  box-sizing: border-box;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding-inline: var(--content-gutter);
+}
+
+/* Footer uses the same container so everything shares one left/right edge */
+body footer .footer > div {
+  box-sizing: border-box;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding-inline: var(--content-gutter);
+}
+
+/* ---------- 2. Section colours authors can pick in Section Metadata (Style) ---------- */
+main > .section.mist      { background-color: var(--sf-mist); }
+main > .section.turquoise { background-color: var(--sf-turquoise-tint); }
+main > .section.blue      { background-color: var(--sf-blue); color: var(--sf-white); }
+main > .section.midnight  { background-color: var(--sf-midnight); color: var(--sf-white); }
+main > .section:is(.blue, .midnight) :is(h1, h2, h3, h4, p) { color: var(--sf-white); }
+
+/* ---------- 3. Full-width bands: background stretches, content stays aligned ---------- */
+main > .section > div:has(> .columns.hero-split, > .columns.banner, > .columns.cta-band) {
+  max-width: none;
+  padding-inline: 0;
+}
+
+/* Hero: blue runs edge to edge, photo bleeds right, text lines up with the logo */
+main .columns.hero-split > div {
+  background: var(--hero-bg);
+  border-radius: 0;
+}
+main .columns.hero-split > div > div:not(.columns-img-col) {
+  padding-inline: var(--content-gutter);
+}
+@media (width >= 900px) {
+  main .columns.hero-split > div > div:not(.columns-img-col) {
+    padding-left: var(--content-edge);
+    padding-right: 48px;
+  }
+}
+
+/* "What's next for your savings?": tinted band full width, image + text centred */
+main > .section > div:has(> .columns.banner) { background-color: var(--banner-bg); }
+main .columns.banner > div {
+  box-sizing: border-box;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding-inline: var(--content-gutter);
+  border-radius: 0;
+  background: transparent;
+}
+
+/* "A real person." band: navy full width, headline + button centred */
+main > .section > div:has(> .columns.cta-band) { background-color: var(--cta-bg); }
+main .columns.cta-band > div {
+  box-sizing: border-box;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding: 20px var(--content-gutter);
+  border-radius: 0;
+  background: transparent;
+}
