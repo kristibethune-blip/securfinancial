@@ -722,3 +722,38 @@ header nav .nav-tools strong a:any-link,
 header nav .nav-tools a.button:any-link {
   color: var(--sf-white);
 }
+/* ---------- Hero: content in the centred container, blue band full width ---------- */
+
+/* Blue runs edge to edge behind the hero */
+main > .section.hero-container {
+  background-color: var(--hero-bg);
+  padding-block: 0;
+}
+
+/* Hero text + photo sit inside the same container as the rest of the page */
+main .hero-container > .hero-wrapper {
+  box-sizing: border-box;
+  max-width: var(--content-max-width);
+  margin-inline: auto;
+  padding-inline: var(--content-gutter);
+}
+
+/* Line the headline up with the logo and the content below */
+main .hero.split > div > div:first-child {
+  padding-left: 0;
+}
+
+/* Slightly smaller hero to suit the narrower width */
+main .hero.split h1 {
+  font-size: clamp(44px, 5.5vw, 72px);
+}
+
+@media (width >= 900px) {
+  main .hero.split > div {
+    min-height: 460px;
+  }
+
+  main .hero.split > div > div:first-child {
+    padding: 56px 48px 56px 0;
+  }
+}
