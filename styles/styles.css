@@ -403,6 +403,38 @@ footer .section.footer-bar .default-content-wrapper {
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+/* ===== Section spacing: paste at the BOTTOM of styles/styles.css ===== */
+:root {
+  --section-spacing: 48px; /* mobile */
+}
 
+@media (width >= 900px) {
+  :root {
+    --section-spacing: 80px; /* desktop */
+  }
+}
+
+/* Space between page sections */
+main > .section {
+  margin: 0;
+  padding-block: calc(var(--section-spacing) / 2);
+}
+
+/* Keep the hero flush to the top of the page */
+main > .section:first-of-type {
+  padding-top: 0;
+}
+
+/* Space between blocks inside the same section
+   (icon row → banking/insurance panels → three-column row) */
+main > .section > div:not(.default-content-wrapper) + div {
+  margin-top: var(--section-spacing);
+}
+
+/* A smaller gap between a heading and the block under it
+   ("What can we help you with?" → icon row) */
+main > .section > .default-content-wrapper + div {
+  margin-top: 24px;
+}
 footer .section.footer-bar p { margin: 0; }
 footer .section.footer-bar p:first-child { font-weight: 800; }
