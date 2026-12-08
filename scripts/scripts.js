@@ -215,3 +215,50 @@ async function loadPage() {
 }
 
 loadPage();
+/* FAQ accordion: makes the "Common questions" cards open and close */
+function makeFaqAccordion(block) {
+  if (block.dataset.faqReady || block.querySelector(':scope > details')) return;
+  block.dataset.faqReady = 'true';
+
+  [...block.children].forEach((row, index) => {
+    const [label, body] = row.children;
+    if (!label) return;
+
+    const details = document.createElement('details');
+    details.className = 'accordion-item';
+    details.setAttribute('name', 'faq-accordion');
+
+    const summary = document.createElement('summary');
+    summary.className = 'accordion-item-label';
+    summary.append(...label.childNodes);
+
+    const answer = body || document.createElement('div');
+    answer.className = 'accordion-item-body';
+
+    details.append(summary, answer);
+    if (index === 0) details.setAttribute('open', '');
+    row.replaceWith(details);
+  });
+
+  // only one card open at a time
+  block.addEventListener('toggle', (event) => {
+    if (!event.target.open) return;
+    block.querySelectorAll(':scope > details[open]').forEach((item) => {
+      if (item !== event.target) item.removeAttribute('open');
+    });
+  }, true);
+}
+
+function initFaqAccordions() {
+  document
+    .querySelectorAll('main .section.faq .accordion[data-block-status="loaded"]')
+    .forEach(makeFaqAccordion);
+}
+
+new MutationObserver(initFaqAccordions).observe(document.documentElement, {
+  childList: true,
+  subtree: true,
+  attributes: true,
+  attributeFilter: ['data-block-status'],
+});
+initFaqAccordions();
