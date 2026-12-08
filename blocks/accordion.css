@@ -1,0 +1,120 @@
+/* Accordion block: white rounded cards with blue plus/minus icons */
+
+.accordion {
+  --accordion-blue: #1746ea;
+  --accordion-line: #d9dce3;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.accordion .accordion-item {
+  background-color: #fff;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgb(10 27 92 / 6%);
+  overflow: hidden;
+}
+
+.accordion .accordion-item-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 32px;
+  padding: 24px 0;
+  list-style: none;
+  cursor: pointer;
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.accordion .accordion-item-label::-webkit-details-marker {
+  display: none;
+}
+
+.accordion .accordion-item-label > * {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+/* plus / minus icon */
+.accordion .accordion-item-label::after {
+  content: '';
+  flex: none;
+  width: 22px;
+  height: 22px;
+  background:
+    linear-gradient(var(--accordion-blue), var(--accordion-blue)) center / 100% 3px no-repeat,
+    linear-gradient(var(--accordion-blue), var(--accordion-blue)) center / 3px 100% no-repeat;
+  transition: background-size 0.2s ease;
+}
+
+.accordion .accordion-item[open] .accordion-item-label::after {
+  background-size: 100% 3px, 3px 0;
+}
+
+.accordion .accordion-item[open] .accordion-item-label {
+  border-bottom: 1px solid var(--accordion-line);
+}
+
+.accordion .accordion-item-label:focus-visible {
+  outline: 2px solid var(--accordion-blue);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.accordion .accordion-item-body {
+  margin: 0 32px;
+  padding: 20px 0 28px;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.accordion .accordion-item-body > :first-child {
+  margin-top: 0;
+}
+
+.accordion .accordion-item-body > :last-child {
+  margin-bottom: 0;
+}
+
+.accordion .accordion-item-body p {
+  margin: 0 0 12px;
+}
+
+.accordion .accordion-item-body a,
+.accordion .accordion-item-body a.button {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: none;
+  color: var(--accordion-blue);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: normal;
+}
+
+@media (width < 600px) {
+  .accordion .accordion-item-label {
+    margin: 0 20px;
+    padding: 20px 0;
+    font-size: 1.125rem;
+  }
+
+  .accordion .accordion-item-body {
+    margin: 0 20px;
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion .accordion-item-label::after {
+    transition: none;
+  }
+}
